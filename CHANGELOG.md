@@ -1,4 +1,8 @@
-- Add charged fishing rod casts with adjustable strength.
-- Add a two-part fishing line and a hook and bobber model.
-- Add size and weight measurements for fish, with item tooltips.
-- Improve fish movement toward fishing hooks.
+- Add regional fish stocks. Catching, killing, or taking fish in a bucket lowers the stock of an area, and the stock recovers over time.
+- Fish that have a fish definition now spawn only in open water near players, out of sight, by the stock of the area.
+- Add a tackle box, hooks, bait, and bobbers.
+- Add fish definitions for datapacks: catch item, extra drops, size ranges, spawn conditions, population settings, and biome tags.
+- Hooked fish can now escape.
+- Add reeling sounds, and reeling speed now builds up and slows down.
+- Show caught fish in the player's hand and in item frames.
+- Fix modded fish without a fish definition giving a filled bucket when caught.

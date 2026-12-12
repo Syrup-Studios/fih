@@ -14,6 +14,9 @@ public final class FihGameRules {
     public static final GameRules.Key<GameRules.IntegerValue> MAX_HOOK_DEPTH = register("fihMaxHookDepth", 16);
     public static final GameRules.Key<GameRules.IntegerValue> CAST_STRENGTH = register("fihCastStrength", 100);
 
+    public static final GameRules.Key<GameRules.IntegerValue> FISH_POPULATION = register("fihFishPopulation", 1);
+    public static final GameRules.Key<GameRules.IntegerValue> FISH_RECOVERY_TICKS = register("fihFishRecoveryTicks", 24000);
+
     private FihGameRules() {}
 
     private static GameRules.Key<GameRules.IntegerValue> register(String name, int value) {

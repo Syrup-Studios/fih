@@ -26,6 +26,7 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.ClipContext;
+import net.syrupstudios.fih.FishPopulation;
 import net.syrupstudios.fih.FishDefinitions;
 import net.syrupstudios.fih.FihGameRules;
 import net.syrupstudios.fih.RodDepth;
@@ -590,14 +591,9 @@ public abstract class FishingHookMixin implements FishingHookAccess {
         Player player = ((FishingHook) (Object) this).getPlayerOwner();
         if (player == null) return;
 
-        ItemStack catchStack = fih$catchStack(fish);
-        HeldFish.holdCatch(player, catchStack);
+        ItemStack catchStack = FishDefinitions.catchItem(fish);
+        if (!catchStack.isEmpty()) HeldFish.holdCatch(player, catchStack);
+        FishPopulation.take(fish);
         fish.discard();
-    }
-
-    private static ItemStack fih$catchStack(AbstractFish fish) {
-        ItemStack stack = FishDefinitions.catchItem(fish);
-        FishDefinitions.copyToItem(fish, stack);
-        return stack;
     }
 }

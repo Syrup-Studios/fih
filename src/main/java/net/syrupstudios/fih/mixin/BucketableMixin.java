@@ -3,20 +3,31 @@ package net.syrupstudios.fih.mixin;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.syrupstudios.fih.FishPopulation;
 import net.syrupstudios.fih.ai.FishMeasurementAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractFish.class)
 public abstract class BucketableMixin {
     @Unique private static final ResourceLocation FIH_SCALE_MODIFIER = ResourceLocation.fromNamespaceAndPath("fih", "fish_size");
+
+    @Inject(method = "mobInteract", at = @At("RETURN"))
+    private void fih$countBucketPickup(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        AbstractFish fish = (AbstractFish) (Object) this;
+        if (cir.getReturnValue().consumesAction() && fish.isRemoved()) FishPopulation.take(fish);
+    }
 
     @Inject(method = "saveToBucketTag", at = @At("TAIL"))
     private void fih$saveMeasurementsToBucket(ItemStack stack, CallbackInfo ci) {
